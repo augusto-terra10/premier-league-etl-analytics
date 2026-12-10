@@ -46,7 +46,14 @@ The project follows an end-to-end analytics process:
 - Clean and transform the extracted data.
 - Prepare the final dataset for Tableau analysis.
 
-**3. Data Analysis & Visualisation – Tableau**
+**3. Data Restructuring – Tableau**
+
+- Connect to the prepared dataset.
+- Apply pivot transformations to restructure match data.
+- Generate two records per match ID, representing the home and away teams.
+- Retain match-level identifiers and information for fixture-level analysis.
+
+**4. Data Analysis & Visualisation – Tableau**
 
 - Connect to the prepared dataset.
 - Develop calculated fields and analytical metrics.
@@ -54,7 +61,7 @@ The project follows an end-to-end analytics process:
 - Implement interactive filters and dashboard actions.
 - Explore match outcomes and team performance.
 
-**4. Insights & Reporting**
+**5. Insights & Reporting**
 
 - Analyse scoring trends throughout the season.
 - Compare home and away performance.
