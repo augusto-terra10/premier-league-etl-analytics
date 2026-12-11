@@ -15,7 +15,7 @@ The workflow uses the Football API (API-SPORTS) to retrieve Premier League fixtu
 
 **You must provide your own API key before running the workflow.**
 
-1. Register for an API key at [API-SPORTS](https://www.api-sports.io/](https://www.api-football.com/).
+1. Register for an API key at [API-SPORTS](https://www.api-football.com/).
 2. Open the Alteryx workflow.
 3. Locate the API request configuration used by the Download tool.
 4. Replace the API key placeholder with your own API key in the `x-apisports-key` request header in the text tool.
