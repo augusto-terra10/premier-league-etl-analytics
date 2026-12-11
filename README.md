@@ -47,12 +47,12 @@ The project follows an end-to-end analytics process.
 
 - Main Flow
 
-![Premier League View 1](tableau/screenshots/premier-league-view-1.png)
+![Alteryx Main Flow](Alteryx/screenshots/Alteryx.png)
 
 
 - Data Validation
 
-![Premier League View 1](tableau/screenshots/premier-league-view-1.png)
+![Alteryx Flow Data Validation](Alteryx/screenshots/Data%20validation.png)
 
 
 ### 1. Season Selection – Alteryx Analytic App
