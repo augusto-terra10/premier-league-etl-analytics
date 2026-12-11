@@ -119,7 +119,3 @@ Following this stage, the validated dataset was prepared for Tableau, where a pi
 Additional aggregation considerations were applied in Tableau to ensure that match-level metrics counted each fixture only once.
 
 These validation and data modelling practices established a foundation for the project's analytical calculations and interactive dashboard.
-
----
-
-*The validation process demonstrates the importance of incorporating data quality checks into ETL workflows to support accurate and reliable analytical reporting.*
