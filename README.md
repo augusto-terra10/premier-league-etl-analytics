@@ -47,12 +47,12 @@ The project follows an end-to-end analytics process.
 
 - Main Flow
 
-![Alteryx Main Flow](Alteryx/screenshots/Alteryx.png)
+![Alteryx Main Flow](alteryx/screenshots/Alteryx-main-flow.png)
 
 
 - Data Validation
 
-![Alteryx Flow Data Validation](Alteryx/screenshots/Data%20validation.png)
+![Alteryx Flow Data Validation](alteryx/screenshots/Alteryx-data-validation.png)
 
 
 ### 1. Season Selection – Alteryx Analytic App
