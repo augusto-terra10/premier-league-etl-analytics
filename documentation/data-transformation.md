@@ -123,6 +123,3 @@ The overall process can be summarised as:
 - CSV output preparation.
 - ETL workflow development.
 
----
-
-*The Alteryx transformation process prepared the foundation for the subsequent data restructuring, analytical calculations, and interactive visualisations developed in Tableau.*
