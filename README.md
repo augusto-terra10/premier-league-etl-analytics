@@ -216,13 +216,18 @@ premier-league-analytics/
 ├── README.md
 │
 ├── alteryx/
-│   ├── workflow.yxmd
+│   ├── README.md
+|   ├── API-Football workflow.yxwz
 │   ├── screenshots/
-│   └──
-│
+│   ├── Alteryx-data-validation.png
+│   └── Alteryx-main-flow.png
+|
 ├── tableau/
-│   ├── dashboard.twbx
-│   └── screenshots/
+│   ├── README.md
+│   ├── Premier League Overview - 20232024.twbx
+|   ├── screenshots/
+|   ├── premier-league-view-1.png
+│   └── premier-league-view-2.png
 │
 └── documentation/
     ├── project-overview.md
@@ -233,8 +238,6 @@ premier-league-analytics/
     ├── tableau-calculations.md
     └── dashboard-features.md
 ```
-
-*Add the Alteryx Analytic App file to the `alteryx/` folder if you intend to include it in the repository. Update the filenames above to match the actual files you publish.*
 
 ## Project Documentation
 
