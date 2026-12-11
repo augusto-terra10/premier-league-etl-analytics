@@ -4,9 +4,11 @@
 
 The English Premier League is one of the most competitive football leagues, generating a large volume of match data throughout each season. This data provides opportunities to analyse team performance, scoring patterns, match outcomes, and competitive trends.
 
-This project focuses on the 2023–2024 Premier League season, using data retrieved through a single extraction from a Football API.
+This project is designed to let users explore different Premier League seasons through an Alteryx Analytic App. Users select the season they want to analyse, and the selected season is passed into the Alteryx workflow as an input for the Football API extraction.
 
-An ETL workflow developed in Alteryx Designer was used to retrieve, parse, clean, and transform the API response into a structured dataset. The prepared data was then connected to Tableau, where additional data restructuring, analytical calculations, and interactive visualisations were developed.
+An ETL workflow developed in Alteryx Designer retrieves, parses, cleans, and transforms the API response into a structured dataset. The prepared data is then connected to Tableau, where additional data restructuring, analytical calculations, and interactive visualisations are developed.
+
+The documented example and validation results in this repository use the 2023–2024 Premier League season.
 
 A pivot transformation was performed in Tableau to restructure the match-level dataset into a team-oriented format, generating two records per match ID: one representing the home team and another representing the away team.
 
@@ -41,7 +43,7 @@ The main objectives of the project were to:
 
 ## 4. Project Scope
 
-The analysis covers the 2023–2024 Premier League season, comprising 20 teams, 38 matchweeks, and 380 matches.
+The solution is designed to support user-selected Premier League seasons. The 2023–2024 example documented here comprises 20 teams, 38 matchweeks, and 380 matches.
 
 The project explores the following analytical areas:
 
@@ -71,14 +73,16 @@ The dashboard was designed to answer the following questions:
 
 The project follows an end-to-end data analytics process, from data extraction to interactive reporting.
 
-### 6.1 Data Extraction – Football API
+### 6.1 Season Selection & Data Extraction – Alteryx Analytic App and Football API
 
-- Establish a connection to the Football API.
-- Retrieve the complete 2023–2024 Premier League match dataset through a single API extraction.
-- Extract match information covering all 380 fixtures.
+- Allow the user to select the Premier League season through the Alteryx Analytic App.
+- Pass the selected season into the Alteryx workflow as an input parameter.
+- Use the selected season when requesting Premier League fixtures from the Football API.
+- For the documented 2023–2024 example, retrieve the season's match dataset through a single API extraction, covering all 380 fixtures.
 
 ### 6.2 Data Preparation – Alteryx Designer
 
+- Receive the selected season parameter from the Analytic App.
 - Process and parse the API response.
 - Select and organise relevant data fields.
 - Clean and transform the extracted data.
@@ -107,7 +111,7 @@ The project follows an end-to-end data analytics process, from data extraction t
 
 ## 7. Dataset Overview
 
-The final dataset represents the 2023–2024 Premier League season.
+The documented dataset represents the 2023–2024 Premier League season. Record counts and season statistics below are specific to this example and may differ for other selected seasons.
 
 | Metric | Value |
 |---|---:|
@@ -170,7 +174,7 @@ The project consists of three main components:
 
 **Alteryx – Data Extraction and Transformation**
 
-An ETL workflow integrating with the Football API to retrieve, process, and prepare Premier League match data.
+An Alteryx Analytic App and ETL workflow allowing users to select a Premier League season, then retrieve, process, and prepare its match data through the Football API.
 
 **Tableau – Data Restructuring, Analysis and Visualisation**
 
