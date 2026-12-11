@@ -192,7 +192,3 @@ Supporting documentation describing the API integration, data preparation proces
 | Alteryx Designer | API integration and ETL development |
 | Tableau | Data restructuring, analysis, and dashboard development |
 | GitHub | Version control and project documentation |
-
----
-
-*This project demonstrates an end-to-end approach to data analytics, combining API integration, ETL development, data preparation, data restructuring, analytical modelling, and interactive visualisation.*
