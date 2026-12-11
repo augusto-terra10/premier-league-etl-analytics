@@ -44,90 +44,13 @@ The calculation classifies each fixture into one of three half-time positions:
 - Away Leading
 - Drawing
 
-### 2.3 Half-Time to Full-Time Outcome
-
-Combines the half-time position with the original match result to describe how the match developed.
-
-The source field `[Match Result]` uses the values `Home Wins`, `Away Wins`, and `Draws`.
-
-```tableau
-IF [Half-Time Position] = "Home Leading" THEN
-    IF [Match Result] = "Home Wins" THEN "Home Maintained Lead"
-    ELSEIF [Match Result] = "Away Wins" THEN "Away Comeback"
-    ELSE "Home Lead Lost"
-    END
-
-ELSEIF [Half-Time Position] = "Away Leading" THEN
-    IF [Match Result] = "Away Wins" THEN "Away Maintained Lead"
-    ELSEIF [Match Result] = "Home Wins" THEN "Home Comeback"
-    ELSE "Away Lead Lost"
-    END
-
-ELSE
-    IF [Match Result] = "Home Wins" THEN "Home Won from Draw"
-    ELSEIF [Match Result] = "Away Wins" THEN "Away Won from Draw"
-    ELSE "Remained Draw"
-    END
-END
-```
-
-This calculation produces nine possible outcome categories:
-
-| Half-Time Position | Full-Time Result | Outcome |
-|---|---|---|
-| Home Leading | Home Wins | Home Maintained Lead |
-| Home Leading | Away Wins | Away Comeback |
-| Home Leading | Draws | Home Lead Lost |
-| Away Leading | Away Wins | Away Maintained Lead |
-| Away Leading | Home Wins | Home Comeback |
-| Away Leading | Draws | Away Lead Lost |
-| Drawing | Home Wins | Home Won from Draw |
-| Drawing | Away Wins | Away Won from Draw |
-| Drawing | Draws | Remained Draw |
-
-The resulting categories support analysis of leads maintained, leads lost, comebacks, and matches that remained level.
-
-## 3. Team-Level Calculations
-
-Team-level calculations interpret the match result from the perspective of the team represented by the current row.
-
-Because each match has a home-team record and an away-team record, the calculation needs to consider `[Team Site]`.
-
-### 3.1 Final Match Result – Team Perspective
-
-```tableau
-IF [Team Site] = "teams_home_name" THEN
-    IF [Match Result] = "Home Wins" THEN "Win"
-    ELSEIF [Match Result] = "Away Wins" THEN "Loss"
-    ELSE "Draw"
-    END
-
-ELSEIF [Team Site] = "teams_away_name" THEN
-    IF [Match Result] = "Away Wins" THEN "Win"
-    ELSEIF [Match Result] = "Home Wins" THEN "Loss"
-    ELSE "Draw"
-    END
-END
-```
-
-This calculation converts the fixture-level result into a team-relative result:
-
-- The home team receives a Win when the source result is `Home Wins`.
-- The away team receives a Win when the source result is `Away Wins`.
-- The losing team receives a Loss.
-- Both teams receive a Draw when the source result is `Draws`.
-
-The `[Team Site]` values shown above are the source values used in the project: `teams_home_name` and `teams_away_name`.
-
-This distinction allows team performance to be analysed correctly when a team is selected in the dashboard, regardless of whether it played at home or away.
-
-## 4. Aggregation and Distinct Counting
+## 3. Aggregation and Distinct Counting
 
 The Tableau dataset contains two records per match after the pivot. For match-level metrics, counting rows would count each fixture twice.
 
 Distinct counting is therefore used to count each match once.
 
-### 4.1 Distinct Match Count
+### 3.1 Distinct Match Count
 
 ```tableau
 COUNTD([Match ID])
@@ -137,7 +60,7 @@ This calculation counts unique matches, even though each match appears in two te
 
 It was used in match-level analysis, including the Top 10 Scorelines visualisation.
 
-### 4.2 Top 10 Scorelines
+### 3.2 Top 10 Scorelines
 
 The Top 10 Scorelines worksheet uses:
 
@@ -147,11 +70,11 @@ The Top 10 Scorelines worksheet uses:
 
 This setup counts each fixture once and allows the Top 10 scorelines to update when a dashboard filter, such as matchweek or team selection, is applied.
 
-## 5. Fixed Level of Detail (LOD)
+## 4. Fixed Level of Detail (LOD)
 
 A FIXED Level of Detail expression was created to identify the highest total goals scored in an individual fixture.
 
-### 5.1 Biggest Score – Goals
+### 4.1 Biggest Score – Goals
 
 ```tableau
 { FIXED [Fixture ID] : MAX([Total Goals]) }
@@ -161,7 +84,7 @@ This calculation evaluates the maximum `[Total Goals]` value for each fixture, u
 
 It supports the identification of the highest-scoring match or matches in the season.
 
-## 6. Calculation Design Considerations
+## 5. Calculation Design Considerations
 
 The calculations were developed with the pivoted data structure in mind.
 
@@ -176,7 +99,7 @@ The calculations were developed with the pivoted data structure in mind.
 
 The distinction between fixture-level and team-level logic is essential. Fixture-level calculations describe the match as a whole, while team-level calculations interpret the outcome from the perspective of the team on each row.
 
-## 7. Summary
+## 6. Summary
 
 Tableau calculated fields were used to transform raw match attributes into analytical categories and metrics.
 
