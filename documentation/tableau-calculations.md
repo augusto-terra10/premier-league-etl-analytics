@@ -106,7 +106,3 @@ Tableau calculated fields were used to transform raw match attributes into analy
 The calculations supported scoreline analysis, half-time and full-time outcome analysis, team-specific results, distinct match counting, and highest-scoring fixture analysis.
 
 Together, these calculations formed part of the analytical foundation for the Premier League dashboard.
-
----
-
-*The calculations demonstrate the use of conditional logic, string functions, distinct aggregation, and Level of Detail expressions in Tableau.*
