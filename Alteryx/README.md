@@ -6,7 +6,7 @@ The workflow allows users to select a Premier League season, retrieve the corres
 
 ## Contents
 
-- `analytic-app.yxwz` – Alteryx ETL workflow and Analytic App for season selection.
+- `API-Football workflow.yxwz` – Alteryx ETL workflow and Analytic App for season selection.
 - `screenshots/` – Workflow screenshots and data validation results.
 
 ## Before Running the Workflow
