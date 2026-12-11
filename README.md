@@ -1,76 +1,101 @@
-# Premier League 2023–2024 | End-to-End Data Analytics Project
+# Premier League Analytics | End-to-End Data Analytics Project
 
 ## Project Overview
 
-This project explores the 2023–2024 English Premier League season through an end-to-end data analytics workflow, combining API integration, ETL development, data preparation, and interactive data visualisation.
+This project explores English Premier League data through an end-to-end data analytics workflow, combining API integration, ETL development, data preparation, data validation, data modelling, and interactive data visualisation.
 
-Using a Football API as the data source, Alteryx Designer was used to retrieve, parse, clean, and transform match data into a structured dataset. The prepared data was then analysed in Tableau, where calculated fields, performance metrics, and interactive visualisations were developed to explore team performance, scoring patterns, and match outcomes throughout the season.
+An Alteryx Analytic App allows users to select the Premier League season they want to explore. The selected season is passed into the Alteryx workflow and used in the Football API request. Alteryx Designer then processes the API response by parsing the JSON data, extracting relevant match information, validating the retrieved records, and preparing a structured dataset for Tableau.
 
-The project demonstrates the integration of data extraction, transformation, validation, and visualisation techniques to turn raw football data into meaningful insights.
+The prepared data is then analysed in Tableau, where pivot transformations, calculated fields, performance metrics, and interactive visualisations are used to explore team performance, scoring patterns, and match outcomes.
+
+The project demonstrates how API integration, reusable ETL workflows, data quality validation, and business intelligence tools can be combined to transform raw football data into meaningful insights.
 
 ## Project Objectives
 
-The main objectives of this project were to:
+The main objectives of this project are to:
 
 - Integrate with a Football API to retrieve Premier League match data.
-- Develop an Alteryx workflow to process and transform API responses.
-- Prepare a structured dataset suitable for analytical reporting.
+- Develop an Alteryx Analytic App that allows users to select a season.
+- Pass the selected season dynamically into the API extraction workflow.
+- Parse and transform API responses using Alteryx Designer.
 - Apply data quality checks to support data consistency and reliability.
+- Prepare a structured dataset suitable for analytical reporting.
+- Restructure match data in Tableau to support team-level and match-level analysis.
 - Develop calculated fields and analytical metrics in Tableau.
 - Build an interactive dashboard to explore team performance and season trends.
-- Identify patterns in scoring, match outcomes, and team performance.
 
 ## Tools & Technologies
 
 | Tool | Purpose |
 |---|---|
-| Football API | Source of Premier League match data |
-| Alteryx Designer | API integration, data extraction, parsing, and transformation |
-| Tableau | Data analysis, calculated fields, and interactive dashboard development |
-| GitHub | Project documentation and portfolio presentation |
+| Football API | Source of Premier League fixture and match data |
+| Alteryx Analytic App | User-driven selection of the Premier League season |
+| Alteryx Designer | API integration, JSON parsing, ETL workflow, data preparation, and validation |
+| Tableau | Data pivoting, calculated fields, data analysis, and interactive dashboard development |
+| GitHub | Version control and project documentation |
 
 ## Project Workflow
 
-The project follows an end-to-end analytics process:
+The project follows an end-to-end analytics process.
 
-**1. Data Extraction – Football API**
+### 1. Season Selection – Alteryx Analytic App
+
+- Provide a user input to select the Premier League season to explore.
+- Pass the selected season into the Alteryx workflow.
+- Use the selected value as a parameter in the Football API request.
+
+### 2. Data Extraction – Football API
 
 - Connect to the Football API.
-- Retrieve match information for the 2023–2024 Premier League season.
-- Extract relevant fixture and match statistics.
+- Retrieve fixture and match information for the selected Premier League season.
+- Extract the relevant match, team, score, and result information.
 
-**2. Data Preparation – Alteryx Designer**
+### 3. Data Parsing, Preparation & Validation – Alteryx Designer
 
-- Process and parse API responses.
-- Select and organise relevant data fields.
-- Clean and transform the extracted data.
-- Prepare the final dataset for Tableau analysis.
+- Process and parse the JSON API response.
+- Extract relevant fixture information and identify home and away team attributes.
+- Retrieve match scores and results.
+- Select and organise the fields required for analysis.
+- Validate the extracted data before proceeding with subsequent transformation and output stages.
 
-**3. Data Restructuring – Tableau**
+The Alteryx workflow includes six validation checks:
 
-- Connect to the prepared dataset.
-- Apply pivot transformations to restructure match data.
-- Generate two records per match ID, representing the home and away teams.
-- Retain match-level identifiers and information for fixture-level analysis.
+- Missing Records Validation
+- Missing Fields Validation
+- Result Validation
+- Home Team games
+- Away Team games
+- Duplicates
 
-**4. Data Analysis & Visualisation – Tableau**
+For the documented 2023–2024 run, all six checks returned PASS, with zero errors reported.
 
-- Connect to the prepared dataset.
+### 4. Data Cleansing & Transformation – Alteryx Designer
+
+- Organise the extracted information into a structured match-level dataset.
+- Retain one record per match, including both home and away team information.
+- Prepare fixture identifiers, dates, matchweek, team names, full-time and half-time scores, match results, and competition details for analysis.
+- Export the prepared dataset as a CSV file.
+
+### 5. Data Restructuring – Tableau
+
+- Connect Tableau to the CSV output generated by Alteryx.
+- Apply pivot transformations to restructure match-level data into a team-oriented format.
+- Generate two records per Match ID: one representing the home team and one representing the away team.
+- Retain match-level identifiers and information to support fixture-level analysis.
+- Use distinct match identifiers in aggregations to avoid double-counting fixtures.
+
+### 6. Data Analysis & Visualisation – Tableau
+
 - Develop calculated fields and analytical metrics.
 - Create KPIs and performance visualisations.
 - Implement interactive filters and dashboard actions.
-- Explore match outcomes and team performance.
-
-**5. Insights & Reporting**
-
-- Analyse scoring trends throughout the season.
-- Compare home and away performance.
-- Explore league standings and team results.
-- Investigate match outcomes based on half-time positions.
+- Explore match outcomes, scoring patterns, and team performance.
 
 ## Dataset Overview
 
-The final dataset represents the 2023–2024 Premier League season.
+The workflow is designed to support different Premier League seasons selected through the Alteryx Analytic App.
+
+The documented example in this repository uses the 2023–2024 Premier League season.
 
 | Metric | Value |
 |---|---:|
@@ -78,24 +103,32 @@ The final dataset represents the 2023–2024 Premier League season.
 | Teams | 20 |
 | Matchweeks | 38 |
 | Total Matches | 380 |
-| Dataset Records | 760 |
+| Alteryx Output Records | 380 |
+| Tableau Records After Pivot | 760 |
 
-**Data Structure**
+These figures apply specifically to the 2023–2024 example. The number of matches and records may vary depending on the season selected in the Analytic App.
 
-Each match is represented by two records in the final dataset: one for the home team and one for the away team.
+### Data Structure
 
-Both records share the same match identifier and fixture-level information, including the home and away scores. This structure allows team-level analysis while retaining the ability to analyse each match as a single fixture.
+The Alteryx output contains one record per match, with both home and away team information stored within the same record.
+
+In Tableau, a pivot transformation creates two records per Match ID:
+
+- One record representing the home team.
+- One record representing the away team.
+
+Both records retain the same match identifier and fixture-level information, including the home and away scores. This structure supports team-level analysis while preserving the ability to analyse each match as a single fixture.
 
 Distinct match identifiers are used in Tableau aggregations to avoid double-counting fixtures.
 
 ## Tableau Dashboard
 
-The dashboard provides an interactive overview of the Premier League season, focusing on league performance, scoring trends, and match analysis.
+The Tableau dashboard provides an interactive overview of the selected Premier League season, focusing on league performance, scoring trends, and match analysis.
 
 ### Key Performance Indicators
 
-- Total Matches
-- Total Teams
+- Matches
+- Teams
 - Total Goals
 - Goals per Match
 - Clean Sheets
@@ -105,39 +138,58 @@ The dashboard provides an interactive overview of the Premier League season, foc
 
 ### Visualisations & Analysis
 
-- **Goals by Match Week:** Tracks scoring trends throughout the season.
-- **League Table:** Presents team standings and performance metrics.
-- **Home vs Away Wins:** Compares home wins, away wins, and draws.
-- **Top 10 Scorelines:** Identifies the most frequent match scorelines.
-- **Goals per Match Distribution:** Analyses the distribution of total goals per fixture.
-- **Final Result by Half-time Position:** Examines how half-time positions relate to full-time outcomes.
+- **Goals by Match Week:** A line chart showing goal-scoring trends across the matchweeks.
+- **League Table:** Presents team performance and league standings.
+- **Home vs Away Wins:** Compares the distribution of home-team wins and away-team wins.
+- **Top 10 Scorelines:** Identifies the ten most frequent match scorelines, ranked by distinct match count.
+- **Goals per Match Distribution:** Shows how match goal totals are distributed across the season.
+- **Final Result by Half-time Position:** Analyses full-time outcomes according to the score position at half-time, including maintained leads, lost leads, and comebacks.
 
-### Interactive Features
+### App & Dashboard Interactivity
 
-- Team selection through the league table.
-- Match-week selection through the goals trend chart.
-- Dynamic filtering of scoreline analysis.
-- Interactive dashboard elements to explore season performance.
+The project includes two levels of user interaction.
+
+**Alteryx Analytic App**
+
+- Users select the Premier League season they want to explore.
+- The selected season is passed into the Alteryx workflow and used for the API extraction.
+
+**Tableau Dashboard**
+
+- **Team selection:** Selecting a team in the League Table filters the related dashboard views.
+- **Matchweek selection:** Selecting a matchweek in the Goals by Match Week chart filters the analysis to that matchweek.
+- **Dynamic Top 10 Scorelines:** The Top 10 Scorelines chart updates in response to team or matchweek selections.
+
+The Top 10 Scorelines view uses a dimension-level Top filter on `Match Score`, ranked by `COUNTD([Match ID])`, allowing the ranking to respond to dashboard selections.
+
+## Data Quality & Validation
+
+Data validation is incorporated into the Alteryx workflow to identify potential inconsistencies before the final dataset is generated.
+
+For the documented 2023–2024 run, all six validation checks passed with zero errors reported. The detailed checks and results are documented in [Data Quality & Validation](documentation/data-quality-validation.md).
 
 ## Technical Skills Demonstrated
 
 **Data Integration & ETL**
 - API integration and data extraction.
+- Alteryx Analytic App development and user-driven season selection.
+- Dynamic workflow parameters.
 - JSON data processing and parsing.
 - Data cleaning and transformation.
-- Workflow development using Alteryx Designer.
-
-**Data Analysis & Visualisation**
-- Tableau calculated fields.
-- Aggregations and distinct counting.
-- KPI development.
-- Interactive dashboards and filter actions.
-- Match and team performance analysis.
+- ETL workflow development.
 
 **Data Quality**
-- Data consistency and validation.
-- Record-level and match-level analysis.
-- Handling duplicated fixture information across team records.
+- Data validation and consistency checks.
+- Record-level and match-level validation.
+- Handling repeated fixture information across team-oriented records.
+
+**Data Analysis & Visualisation**
+- Tableau data pivoting and data modelling.
+- Tableau calculated fields and aggregations.
+- Distinct counting and match-level analysis.
+- KPI development.
+- Interactive dashboards and filter actions.
+- Team and match performance analysis.
 
 ## Repository Structure
 
@@ -148,7 +200,8 @@ premier-league-analytics/
 │
 ├── alteryx/
 │   ├── workflow.yxmd
-│   └── screenshots/
+│   ├── screenshots/
+│   └──
 │
 ├── tableau/
 │   ├── dashboard.twbx
@@ -164,9 +217,21 @@ premier-league-analytics/
     └── dashboard-features.md
 ```
 
+*Add the Alteryx Analytic App file to the `alteryx/` folder if you intend to include it in the repository. Update the filenames above to match the actual files you publish.*
+
 ## Project Documentation
 
-Detailed documentation covering the individual stages of the project will be available in the `documentation` folder.
+Detailed documentation covering the individual stages of the project is available in the `documentation` folder:
+
+| Document | Description |
+|---|---|
+| [Project Overview](documentation/project-overview.md) | Project background, objectives, scope, workflow, and deliverables |
+| [Data Extraction](documentation/data-extraction.md) | Season selection and Football API extraction |
+| [Data Transformation](documentation/data-transformation.md) | JSON parsing, data preparation, validation, transformation, and CSV output in Alteryx |
+| [Data Model](documentation/data-model.md) | Match-level dataset structure and Tableau pivot transformation |
+| [Data Quality & Validation](documentation/data-quality-validation.md) | Validation checks and documented results |
+| [Tableau Calculations](documentation/tableau-calculations.md) | Calculated fields and aggregation logic |
+| [Dashboard Features](documentation/dashboard-features.md) | KPIs, visualisations, and app/dashboard interactions |
 
 ## Author
 
