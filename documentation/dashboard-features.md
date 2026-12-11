@@ -49,6 +49,14 @@ A chart showing how match goal totals are distributed across the season.
 
 A visualisation analysing full-time outcomes according to the score position at half-time. It distinguishes whether a team maintained a lead, lost a lead, completed a comeback, or whether the match remained or moved away from a draw.
 
+## App and Dashboard Interactivity
+
+The project includes two levels of user interaction:
+
+### Alteryx Analytic App
+
+- **Season selection:** Users select the Premier League season they want to explore. The selected season is passed into the Alteryx workflow and used for the data extraction.
+
 ## Dashboard Interactivity
 
 The dashboard includes the following interactive features:
