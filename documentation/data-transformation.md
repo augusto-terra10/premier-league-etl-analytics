@@ -4,6 +4,8 @@
 
 Following the API extraction, Alteryx Designer was used to process and transform the raw Football API response into a structured dataset suitable for analysis in Tableau.
 
+The workflow is part of an Alteryx Analytic App that allows users to select the Premier League season they want to explore. The selected season is passed into the workflow and used for the API extraction. The transformation process then operates on the data returned for that season.
+
 The workflow focused on parsing the JSON response, extracting relevant match information, validating the retrieved data, applying data preparation operations, and generating the final output.
 
 The transformation process consisted of five main stages:
@@ -38,6 +40,17 @@ This validation formed part of the ETL process, helping ensure that the retrieve
 
 By incorporating validation directly into the workflow, potential data inconsistencies could be identified during the preparation process, supporting the reliability of the final output.
 
+For the documented 2023–2024 run, the six validation checks returned PASS, with zero errors reported. The checks were:
+
+- Missing Records Validation
+- Missing Fields Validation
+- Result Validation
+- Home Team games
+- Away Team games
+- Duplicates
+
+Further details are available in `data-quality-validation.md`.
+
 ## 4. Data Cleansing & Transformation
 
 After parsing and validation, the extracted information was organised into a structured match-level dataset.
@@ -62,7 +75,7 @@ After completing the preparation and transformation stages, the final dataset wa
 
 The output contained the match-level information required for the subsequent Tableau analysis.
 
-The resulting dataset covered the complete 2023–2024 Premier League season:
+For the documented 2023–2024 Premier League season, the resulting dataset contained:
 
 | Metric | Result |
 |---|---:|
@@ -71,6 +84,8 @@ The resulting dataset covered the complete 2023–2024 Premier League season:
 | Teams | 20 |
 | Matchweeks | 38 |
 | Records in Output | 380 |
+
+These figures describe the 2023–2024 example. The number of matches and output records may differ depending on the season selected in the Alteryx Analytic App.
 
 ## 6. Integration with Tableau
 
@@ -83,7 +98,7 @@ This operation converted the original match-level dataset into a team-oriented s
 - One record representing the home team.
 - One record representing the away team.
 
-The resulting dataset contained 760 records, supporting both team-level and match-level analysis.
+For the 2023–2024 example, the resulting dataset contained 760 records, supporting both team-level and match-level analysis. The total number of records will depend on the number of matches in the selected season.
 
 Further details about the data structure and pivot transformation are covered in the `data-model.md` documentation.
 
@@ -93,11 +108,12 @@ The Alteryx workflow established the foundation for the analytical process by co
 
 The overall process can be summarised as:
 
-**Football API → JSON Parsing → Data Validation → Data Cleansing & Transformation → CSV Output → Tableau**
+**Alteryx Analytic App (Season Selection) → Football API → JSON Parsing → Data Validation → Data Cleansing & Transformation → CSV Output → Tableau**
 
 ## 8. Technical Skills Demonstrated
 
 - Alteryx Designer workflow development.
+- Alteryx Analytic App development and user-driven season selection.
 - API data processing.
 - JSON parsing.
 - Data preparation and cleansing.
