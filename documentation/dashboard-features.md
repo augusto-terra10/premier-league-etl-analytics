@@ -55,7 +55,7 @@ The dashboard includes the following interactive features:
 
 - **Team selection:** Selecting a team in the League Table filters the related dashboard views.
 - **Matchweek selection:** Selecting a matchweek in the Goals by Match Week chart filters the analysis to the selected matchweek.
-- **Dynamic Top 10 Scorelines:** The Top 10 Scorelines chart updates in response to the selected team or matchweek.
+- **All other charts:** All charts update in response to the selected team or matchweek.
 
 These interactions allow users to move from a season-wide overview to a more focused analysis of a team or matchweek.
 
