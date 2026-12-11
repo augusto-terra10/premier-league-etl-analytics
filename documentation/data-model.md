@@ -148,7 +148,3 @@ The data modelling process transformed the original match-level dataset into a t
 The final structure contained 760 records representing 380 unique matches, with two records per fixture.
 
 Understanding this data structure was essential for developing accurate Tableau calculations, avoiding double-counting, and supporting interactive team and match analysis.
-
----
-
-*The data model demonstrates the importance of data granularity and appropriate aggregation when transforming match-level data into a structure suitable for team performance analysis.*
