@@ -2,9 +2,11 @@
 
 ## 1. Overview
 
-The data model was designed to support both match-level and team-level analysis of the 2023–2024 Premier League season.
+The data model is designed to support both match-level and team-level analysis for the Premier League season selected by the user in the Alteryx Analytic App.
 
-The dataset was initially prepared in Alteryx at match level, with one record representing each fixture. Both home and away team information, including their respective scores, were stored within the same record.
+The dataset is initially prepared in Alteryx at match level, with one record representing each fixture. Both home and away team information, including their respective scores, are stored within the same record.
+
+The record counts shown in this document refer to the 2023–2024 example. Other selected seasons may have different numbers of matches and records.
 
 After connecting the dataset to Tableau, a pivot transformation was applied to restructure the data into a team-oriented format.
 
@@ -12,7 +14,7 @@ This transformation generated two records per match, allowing individual team pe
 
 ## 2. Original Data Structure
 
-The original dataset contained 380 records, representing the 380 matches played during the season.
+For the 2023–2024 example, the original dataset contained 380 records, representing the 380 matches played during that season.
 
 Each record included information about both participating teams.
 
@@ -36,7 +38,7 @@ The original dataset had a match-level grain:
 - One Match ID per fixture.
 - Home and away team information stored in the same record.
 
-**Original dataset: 380 rows representing 380 matches.**
+**2023–2024 example: 380 rows representing 380 matches.**
 
 ## 3. Data Restructuring – Tableau Pivot
 
@@ -71,7 +73,7 @@ Each match was represented by:
 
 ## 4. Final Data Structure
 
-Following the pivot transformation, the dataset contained 760 records.
+For the 2023–2024 example, the pivot transformation produced 760 records. The number of records will depend on the number of matches in the selected season.
 
 | Metric | Original Dataset | After Pivot |
 |---|---:|---:|
