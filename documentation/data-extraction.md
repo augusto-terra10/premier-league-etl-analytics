@@ -72,7 +72,3 @@ The resulting structured dataset is then prepared for use in Tableau.
 ## 7. Summary
 
 The Alteryx Analytic App makes the extraction season-selectable. By passing the user's season selection into the API request, the same workflow can be used to retrieve Premier League fixture data for different seasons.
-
----
-
-*This document describes the season-selection and API extraction stage of the Premier League analytics project.*
