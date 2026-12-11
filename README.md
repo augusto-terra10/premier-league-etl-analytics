@@ -10,6 +10,11 @@ The prepared data is then analysed in Tableau, where pivot transformations, calc
 
 The project demonstrates how API integration, reusable ETL workflows, data quality validation, and business intelligence tools can be combined to transform raw football data into meaningful insights.
 
+## Tableau Dashboard preview
+
+![Premier League View 1](tableau/screenshots/premier-league-view-1.png)
+![Premier League View 2](tableau/screenshots/premier-league-view-2.png)
+
 ## Project Objectives
 
 The main objectives of this project are to:
@@ -37,6 +42,18 @@ The main objectives of this project are to:
 ## Project Workflow
 
 The project follows an end-to-end analytics process.
+
+### Alteryx preview
+
+- Main Flow
+
+![Premier League View 1](tableau/screenshots/premier-league-view-1.png)
+
+
+- Data Validation
+
+![Premier League View 1](tableau/screenshots/premier-league-view-1.png)
+
 
 ### 1. Season Selection – Alteryx Analytic App
 
